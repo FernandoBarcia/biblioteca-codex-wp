@@ -30,6 +30,7 @@ add_action( 'plugins_loaded', function () {
 	require_once BCODEX_DIR . 'inc/lookup.php';
 	require_once BCODEX_DIR . 'inc/covers.php';
 	require_once BCODEX_DIR . 'inc/admin.php';
+	require_once BCODEX_DIR . 'inc/backup.php';
 	require_once BCODEX_DIR . 'inc/wallet.php';
 	require_once BCODEX_DIR . 'inc/api.php';
 } );
