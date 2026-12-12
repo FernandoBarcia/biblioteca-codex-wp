@@ -1,0 +1,21 @@
+name: Backup validation
+on:
+  push:
+    branches: [feature/backup-export]
+  pull_request:
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP syntax
+        run: find . -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Package
+        run: |
+          sh bin/empaquetar.sh /tmp
+          unzip -t /tmp/biblioteca-codex-1.3.0.zip
+          unzip -l /tmp/biblioteca-codex-1.3.0.zip | grep 'inc/backup.php'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: biblioteca-codex-1.3.0
+          path: /tmp/biblioteca-codex-1.3.0.zip
